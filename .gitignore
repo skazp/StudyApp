@@ -1,0 +1,18 @@
+# Lokalna konfiguracja (generowana na GitHub Actions z sekretów)
+web/config.js
+
+# Zmienne środowiskowe / sekrety
+.env
+.env.*
+*.local.json
+supabase/.temp/
+supabase/.branches/
+
+# System / edytory
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+
+README.md

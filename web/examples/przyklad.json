@@ -1,0 +1,30 @@
+{
+  "title": "Przykładowy zestaw (JSON)",
+  "description": "Zestaw demonstrujący format JSON.",
+  "questions": [
+    {
+      "type": "closed",
+      "question": "Stolicą Polski jest:",
+      "options": [
+        { "text": "Warszawa", "correct": true },
+        { "text": "Kraków", "correct": false },
+        { "text": "Gdańsk", "correct": false }
+      ],
+      "explanation": "Warszawa jest stolicą Polski od przełomu XVI i XVII wieku."
+    },
+    {
+      "type": "closed",
+      "question": "Które z poniższych są ssakami?",
+      "options": [
+        { "text": "Delfin", "correct": true },
+        { "text": "Nietoperz", "correct": true },
+        { "text": "Rekin", "correct": false }
+      ]
+    },
+    {
+      "type": "open",
+      "question": "Jaki pierwiastek chemiczny ma symbol O?",
+      "answers": ["tlen", "oxygen"]
+    }
+  ]
+}

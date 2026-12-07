@@ -1,0 +1,39 @@
+# Przykładowy zestaw – wiedza ogólna
+> Zestaw demonstrujący format pliku .txt.
+> Opis może mieć kilka linii.
+
+// Pytanie zamknięte jednokrotnego wyboru
+? Stolicą Polski jest:
++ Warszawa
+- Kraków
+- Gdańsk
+- Poznań
+! Warszawa jest stolicą Polski od przełomu XVI i XVII wieku.
+
+// Pytanie zamknięte wielokrotnego wyboru (kilka odpowiedzi „+”)
+? Które z poniższych są ssakami?
++ Delfin
++ Nietoperz
+- Rekin
+- Pingwin
+
+// Pytanie otwarte – kilka akceptowanych wariantów odpowiedzi
+? Jaki pierwiastek chemiczny ma symbol O?
+= tlen
+= oxygen
+
+? Ile wynosi 7 · 8?
+= 56
+= pięćdziesiąt sześć
+
+// Pytanie wielolinijkowe – linia bez znaku jest doklejana do poprzedniej
+? Uzupełnij przysłowie:
+„Lepszy wróbel w garści niż…”
+= gołąb na dachu
+= gołąb na dachu.
+! Przysłowie oznacza, że lepiej mieć coś pewnego niż liczyć na coś lepszego, ale niepewnego.
+
+? W którym roku Polska wstąpiła do Unii Europejskiej?
+- 1999
++ 2004
+- 2007

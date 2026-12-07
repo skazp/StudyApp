@@ -1,0 +1,67 @@
+# Publikuje folder web/ na GitHub Pages.
+# Plik config.js (adres i publiczny klucz Supabase) jest generowany w trakcie
+# budowania z sekretów repozytorium – dzięki temu nie ma go w kodzie źródłowym.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Generate config.js from secrets
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          LOGIN_DOMAIN: ${{ vars.LOGIN_DOMAIN }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "::error::Brak sekretów SUPABASE_URL i/lub SUPABASE_KEY (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          case "$SUPABASE_KEY" in
+            sb_secret_*) echo "::error::SUPABASE_KEY to klucz SECRET! Użyj klucza publishable (sb_publishable_...) lub anon."; exit 1;;
+          esac
+          if echo "$SUPABASE_KEY" | grep -q '^eyJ'; then
+            payload=$(echo "$SUPABASE_KEY" | cut -d. -f2 | tr '_-' '/+')
+            while [ $(( ${#payload} % 4 )) -ne 0 ]; do payload="${payload}="; done
+            if echo "$payload" | base64 -d 2>/dev/null | grep -q '"service_role"'; then
+              echo "::error::SUPABASE_KEY to klucz service_role! Użyj klucza anon/publishable."; exit 1
+            fi
+          fi
+          jq -n \
+            --arg url "$SUPABASE_URL" \
+            --arg key "$SUPABASE_KEY" \
+            --arg domain "${LOGIN_DOMAIN:-studyapp.local}" \
+            '{supabaseUrl: $url, supabaseKey: $key, loginDomain: $domain}' > /tmp/cfg.json
+          { echo "window.STUDYAPP_CONFIG = "; cat /tmp/cfg.json; echo ";"; } > web/config.js
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
